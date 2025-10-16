@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bộ công cụ góc lượng giác</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #1e293b, #0f172a);
+      color: #e2e8f0;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    canvas {
+      background: #0f172a;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+    button {
+      transition: 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      background: #3b82f6;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6">
+  <h1 class="text-3xl font-bold text-blue-400 mb-4 drop-shadow-lg">Bộ Công Cụ Góc Lượng Giác</h1>
+  <canvas id="circle" width="400" height="400"></canvas>
+  <div class="mt-6">
+    <label class="block text-lg mb-2">Nhập góc (độ):</label>
+    <input id="angleInput" type="number" value="45" class="px-3 py-2 rounded-lg text-black">
+    <button id="updateBtn" class="ml-3 bg-blue-500 text-white px-4 py-2 rounded-lg">Cập nhật</button>
+  </div>
+  <h2 id="result" class="mt-4 text-xl text-blue-300"></h2>
+
+  <script>
+    const canvas = document.getElementById("circle");
+    const ctx = canvas.getContext("2d");
+    const angleInput = document.getElementById("angleInput");
+    const updateBtn = document.getElementById("updateBtn");
+    const result = document.getElementById("result");
+
+    const radius = 150;
+    const center = { x: canvas.width / 2, y: canvas.height / 2 };
+
+    function drawCircle(angleDeg) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.beginPath();
+      ctx.arc(center.x, center.y, radius, 0, 2 * Math.PI);
+      ctx.strokeStyle = "#60a5fa";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      const angleRad = (Math.PI / 180) * angleDeg;
+      const x = center.x + radius * Math.cos(angleRad);
+      const y = center.y - radius * Math.sin(angleRad);
+
+      ctx.beginPath();
+      ctx.moveTo(center.x, center.y);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(x, y, 8, 0, 2 * Math.PI);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fill();
+
+      const sin = Math.sin(angleRad).toFixed(3);
+      const cos = Math.cos(angleRad).toFixed(3);
+      const tan = (Math.tan(angleRad)).toFixed(3);
+
+      result.innerHTML = `sin(θ) = ${sin}, cos(θ) = ${cos}, tan(θ) = ${tan}`;
+    }
+
+    updateBtn.addEventListener("click", () => {
+      const angle = parseFloat(angleInput.value);
+      if (!isNaN(angle)) drawCircle(angle);
+    });
+
+    drawCircle(45);
+  </script>
+</body>
+</html>
